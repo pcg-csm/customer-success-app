@@ -13,7 +13,8 @@ const CustomerList = () => {
         company: '',
         name: '',
         email: '',
-        arr: ''
+        arr: '',
+        handoffToSupportDate: ''
     });
     const [filterStatus, setFilterStatus] = useState('All');
     const [filterActive, setFilterActive] = useState('All');
@@ -42,7 +43,7 @@ const CustomerList = () => {
         });
 
         setIsAddModalOpen(false);
-        setNewCustomer({ company: '', name: '', email: '', arr: '' });
+        setNewCustomer({ company: '', name: '', email: '', arr: '', handoffToSupportDate: '' });
         if (customer && customer.id) {
             navigate(`/customers/${customer.id}`);
         }
@@ -416,6 +417,16 @@ const CustomerList = () => {
                                         onChange={e => setNewCustomer({ ...newCustomer, arr: e.target.value })}
                                     />
                                 </div>
+                            </div>
+                            <div>
+                                <label style={{ display: 'block', marginBottom: '0.5rem', fontSize: '0.875rem', color: 'var(--color-text-muted)' }}>Handoff to Support Date</label>
+                                <input
+                                    type="date"
+                                    className="search-input"
+                                    style={{ width: '100%' }}
+                                    value={newCustomer.handoffToSupportDate}
+                                    onChange={e => setNewCustomer({ ...newCustomer, handoffToSupportDate: e.target.value })}
+                                />
                             </div>
                             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '1rem', marginTop: '1rem' }}>
                                 <button type="button" className="glass-panel" onClick={() => setIsAddModalOpen(false)} style={{ padding: '0.75rem 1.5rem' }}>Cancel</button>

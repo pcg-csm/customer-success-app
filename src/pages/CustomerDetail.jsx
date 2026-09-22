@@ -398,6 +398,25 @@ const CustomerDetail = () => {
 
                         <Card>
                             <h3 style={{ marginBottom: '1.5rem', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                                <Calendar size={20} /> Handoff to Support
+                            </h3>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
+                                <span style={{ color: 'var(--color-text-muted)' }}>Handoff to Support Date</span>
+                                {isEditing ? (
+                                    <input
+                                        type="date"
+                                        className="search-input"
+                                        value={formData.handoffToSupportDate || ''}
+                                        onChange={e => setFormData({ ...formData, handoffToSupportDate: e.target.value })}
+                                    />
+                                ) : (
+                                    <span style={{ fontWeight: '500' }}>{formatDate(customer.handoffToSupportDate)}</span>
+                                )}
+                            </div>
+                        </Card>
+
+                        <Card>
+                            <h3 style={{ marginBottom: '1.5rem', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                                 <Smile size={20} /> Satisfaction Score
                             </h3>
                             <div style={{ display: 'flex', justifyContent: 'center', padding: '1rem 0' }}>

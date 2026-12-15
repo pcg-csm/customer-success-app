@@ -696,7 +696,7 @@ const CustomerDetail = () => {
                 {activeTab === 'team' && (
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1.5rem' }}>
                         {[
-                            { title: 'Support POC', idField: 'pcgSupportPocId', role: 'Support' },
+                            { title: 'CSM', idField: 'pcgSupportPocId', role: 'Support' },
                             { title: 'Implementation Lead', idField: 'pcgImplementationLeadId', role: 'Implementation' },
                             { title: 'Sales POC', idField: 'pcgSalesPocId', role: 'Sales' },
                             { title: 'Project POC', idField: 'pcgProjectPocId', role: 'Project Manager' },

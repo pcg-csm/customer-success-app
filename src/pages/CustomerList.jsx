@@ -6,7 +6,7 @@ import { Search, Filter, Plus, X, Download, ArrowUpDown, ChevronUp, ChevronDown 
 
 const CustomerList = () => {
     const navigate = useNavigate();
-    const { customers, addCustomer, hasPermission } = useData();
+    const { customers, employees, addCustomer, hasPermission } = useData();
     const [searchTerm, setSearchTerm] = useState('');
     const [isAddModalOpen, setIsAddModalOpen] = useState(false);
     const [newCustomer, setNewCustomer] = useState({
@@ -17,7 +17,7 @@ const CustomerList = () => {
         handoffToSupportDate: ''
     });
     const [filterStatus, setFilterStatus] = useState('All');
-    const [filterActive, setFilterActive] = useState('All');
+    const [filterActive, setFilterActive] = useState('Active');
     const [isFilterMenuOpen, setIsFilterMenuOpen] = useState(false);
     const [sortConfig, setSortConfig] = useState({ key: 'company', direction: 'asc' });
 
@@ -225,7 +225,7 @@ const CustomerList = () => {
                             style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.5rem 1rem', color: isFilterMenuOpen ? 'var(--color-primary)' : 'var(--color-text-muted)', cursor: 'pointer' }}
                         >
                             <Filter size={18} />
-                            <span>{filterStatus === 'All' ? 'Filter' : filterStatus}</span>
+                            <span>{filterStatus !== 'All' ? filterStatus : filterActive !== 'All' ? filterActive : 'Filter'}</span>
                         </button>
                         {isFilterMenuOpen && (
                             <div className="glass-panel" style={{ position: 'absolute', top: '100%', right: 0, marginTop: '0.5rem', minWidth: '200px', zIndex: 50, padding: '0.75rem', display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
@@ -301,6 +301,7 @@ const CustomerList = () => {
                                     Status {sortConfig.key === 'status' ? (sortConfig.direction === 'asc' ? <ChevronUp size={14} /> : <ChevronDown size={14} />) : <ArrowUpDown size={14} style={{ opacity: 0.3 }} />}
                                 </div>
                             </th>
+                            <th>CSM</th>
                             <th>Active</th>
                             <th onClick={() => handleSort('workstations')} style={{ cursor: 'pointer' }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
@@ -331,6 +332,12 @@ const CustomerList = () => {
                                     <span className={`badge ${getStatusBadge(customer.status)}`}>
                                         {customer.status}
                                     </span>
+                                </td>
+                                <td>
+                                    {(() => {
+                                        const csm = employees.find(employee => String(employee.id) === String(customer.pcgSupportPocId));
+                                        return csm ? `${csm.firstName} ${csm.lastName}` : 'Unassigned';
+                                    })()}
                                 </td>
                                 <td>
                                     <span className={`badge ${customer.active ? 'badge-success' : 'badge-neutral'}`}>

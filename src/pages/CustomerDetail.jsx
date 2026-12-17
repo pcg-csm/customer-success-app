@@ -400,18 +400,62 @@ const CustomerDetail = () => {
                             <h3 style={{ marginBottom: '1.5rem', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                                 <Calendar size={20} /> Handoff to Support
                             </h3>
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
-                                <span style={{ color: 'var(--color-text-muted)' }}>Handoff to Support Date</span>
-                                {isEditing ? (
-                                    <input
-                                        type="date"
-                                        className="search-input"
-                                        value={formData.handoffToSupportDate || ''}
-                                        onChange={e => setFormData({ ...formData, handoffToSupportDate: e.target.value })}
-                                    />
-                                ) : (
-                                    <span style={{ fontWeight: '500' }}>{formatDate(customer.handoffToSupportDate)}</span>
-                                )}
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
+                                    <span style={{ color: 'var(--color-text-muted)' }}>Handoff to Support Date</span>
+                                    {isEditing ? (
+                                        <input
+                                            type="date"
+                                            className="search-input"
+                                            value={formData.handoffToSupportDate || ''}
+                                            onChange={e => setFormData({ ...formData, handoffToSupportDate: e.target.value })}
+                                        />
+                                    ) : (
+                                        <span style={{ fontWeight: '500' }}>{formatDate(customer.handoffToSupportDate)}</span>
+                                    )}
+                                </div>
+                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
+                                    {isEditing ? (
+                                        <button
+                                            type="button"
+                                            aria-pressed={!!formData.inSupport}
+                                            onClick={() => setFormData({ ...formData, inSupport: !formData.inSupport })}
+                                            style={{
+                                                display: 'inline-flex', alignItems: 'center', gap: '0.75rem', padding: '0.5rem 0.75rem',
+                                                borderRadius: '999px', border: '1px solid var(--glass-border)', cursor: 'pointer',
+                                                background: formData.inSupport ? 'rgba(16, 185, 129, 0.15)' : 'rgba(255,255,255,0.05)',
+                                                color: formData.inSupport ? '#10b981' : 'var(--color-text-muted)'
+                                            }}
+                                        >
+                                            <span>In Support</span>
+                                            <span aria-hidden="true" style={{ width: '2rem', height: '1.125rem', borderRadius: '999px', background: formData.inSupport ? '#10b981' : 'rgba(255,255,255,0.2)', padding: '2px', display: 'flex', justifyContent: formData.inSupport ? 'flex-end' : 'flex-start', boxSizing: 'border-box' }}>
+                                                <span style={{ width: '0.75rem', height: '0.75rem', borderRadius: '50%', background: 'white' }} />
+                                            </span>
+                                        </button>
+                                    ) : (
+                                        <span className={`badge ${customer.inSupport ? 'badge-success' : 'badge-neutral'}`}>{customer.inSupport ? 'In Support' : 'Not in Support'}</span>
+                                    )}
+                                </div>
+                                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+                                    <label htmlFor="support-docs-url" style={{ color: 'var(--color-text-muted)' }}>Support Docs</label>
+                                    {isEditing ? (
+                                        <input
+                                            id="support-docs-url"
+                                            type="url"
+                                            className="search-input"
+                                            style={{ width: '100%' }}
+                                            placeholder="https://"
+                                            value={formData.supportDocsUrl || ''}
+                                            onChange={e => setFormData({ ...formData, supportDocsUrl: e.target.value })}
+                                        />
+                                    ) : customer.supportDocsUrl ? (
+                                        <a href={customer.supportDocsUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--color-primary)', overflowWrap: 'anywhere' }}>
+                                            {customer.supportDocsUrl}
+                                        </a>
+                                    ) : (
+                                        <span style={{ fontWeight: '500' }}>Not provided</span>
+                                    )}
+                                </div>
                             </div>
                         </Card>
 
